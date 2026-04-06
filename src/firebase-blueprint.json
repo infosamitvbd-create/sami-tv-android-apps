@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "content": {
+      "title": "Content",
+      "description": "Represents a video or news item in the app.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the content." },
+        "thumbnail": { "type": "string", "description": "URL to the thumbnail image." },
+        "category": { "type": "string", "description": "Category of the content (e.g., live, movies, sports)." },
+        "description": { "type": "string", "description": "A detailed description of the content." },
+        "isLive": { "type": "boolean", "description": "Whether the content is a live stream." },
+        "streamUrl": { "type": "string", "description": "URL to the M3U8 stream if applicable." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the content was added." },
+        "authorUid": { "type": "string", "description": "UID of the admin who added the content." }
+      },
+      "required": ["title", "thumbnail", "category", "description", "createdAt", "authorUid"]
+    },
+    "user": {
+      "title": "User",
+      "description": "Represents a user profile, specifically for admin roles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] }
+      },
+      "required": ["uid", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/content/{contentId}": {
+      "schema": "content",
+      "description": "Collection of all news and video content."
+    },
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "User profiles and roles."
+    }
+  }
+}
